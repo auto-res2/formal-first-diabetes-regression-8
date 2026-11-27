@@ -1,0 +1,15 @@
+data/
+results/
+.venv/
+__pycache__/
+run-output/
+execution/
+formal/lean/.lake/
+formal/lean/Candidates.lean
+# 検証の workflow が取り出す、引用するリポジトリ
+formal/lean/cited/
+# claims.json から生成する
+formal/lean/Spec.lean
+report/*.aux
+report/*.log
+report/*.out
