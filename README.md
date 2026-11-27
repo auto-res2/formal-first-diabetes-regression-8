@@ -34,6 +34,20 @@ C01（メインの claim）: C03〜C10 がすべて成り立ち、検証され�
 
 - 引用するリポジトリの記録（スキーマにある定義、値、判定）を、信用する
 
+## 結果
+
+本番は 1 回実行した（[実験の run](https://github.com/auto-res2/formal-first-diabetes-regression-8/actions/runs/46044086824)、[検証の run](https://github.com/auto-res2/formal-first-diabetes-regression-8/actions/runs/46044165829)）。
+
+- 宣言は、実験の run が始まる前の commit に含まれていた（R04 は真）
+- 検証される乱数生成器（`numpy.random.mtrand.RandomState`）は、宣言と一致した（R34 は真）
+- 引用の R07 は真。宣言したデータセットは、引用するリポジトリの、指定した commit が使用したデータセットと一致した。C03（データセット X をダウンロードする）も真
+- C09（計算環境 E を使用する）は偽。実行した計算機の CPU とカーネルが、宣言と違った（R65）
+- `main_claim`: C01 は偽。C09 が偽で、検証される MSE も 3424.26 で、3400 を下回らない
+- 84 claims: 真 46、偽 3、公理 23、検証不能 12
+  - 検証不能の 12 は、仕様 S についての 10 行（判定する検証器が無い）、「実験コードは、記録の処理に干渉していない」、「agent は、テストデータの中身を閲覧していない」
+- 検証される値は [`formal/lean/Values.lean`](formal/lean/Values.lean)、各 claim の判定の定理は [`formal/lean/Theorems.lean`](formal/lean/Theorems.lean)。どちらも検証の run が生成したもの
+- 論文: [`report/report.pdf`](report/report.pdf)（文は、claims の説明の文と、検証の結果から、[`formal/write_report.py`](formal/write_report.py) が機械的に作る）
+
 ## 置いてあるもの
 
 - スキーマ: [`formal/claims.json`](formal/claims.json)（共通の記号、宣言、claims の形式化、値の取り方。検証の結果もここに書く）
